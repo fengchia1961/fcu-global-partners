@@ -13,7 +13,10 @@
   --brand-strong-hover: oklch(48% 0.19 30);
   --brand-tint: oklch(90% 0.06 40);
 
-  --nav-bg: oklch(99% 0.012 70 / 0.92);
+  --nav-bg: #8c162c;
+  --nav-border: rgba(255, 255, 255, 0.18);
+  --nav-text: #ffffff;
+  --nav-text-soft: rgba(255, 255, 255, 0.78);
   --panel-scrim: oklch(20% 0.02 40 / 0.45);
 
   --footer-bg: oklch(24% 0.03 40);
@@ -57,8 +60,7 @@ button { font-family: inherit; }
   top: 0;
   z-index: 50;
   background: var(--nav-bg);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--nav-border);
 }
 .fcu-nav-inner {
   max-width: 1200px;
@@ -75,25 +77,18 @@ button { font-family: inherit; }
   gap: 10px;
   font-weight: 900;
   font-size: 20px;
-  color: var(--brand-strong);
+  color: var(--nav-text);
   white-space: nowrap;
 }
-.fcu-brand-mark {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: var(--brand);
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 16px;
-  font-weight: 900;
+.fcu-logo {
+  height: 38px;
+  width: auto;
   flex-shrink: 0;
+  display: block;
 }
 .fcu-brand-sub {
   font-weight: 500;
-  color: var(--ink-soft);
+  color: var(--nav-text-soft);
   font-size: 14px;
 }
 .fcu-nav-links {
@@ -101,7 +96,7 @@ button { font-family: inherit; }
   gap: 28px;
   align-items: center;
 }
-.fcu-nav-links a { font-weight: 700; color: var(--ink); }
+.fcu-nav-links a { font-weight: 700; color: var(--nav-text); }
 .fcu-btn-pill {
   background: var(--brand);
   color: white;
@@ -118,25 +113,24 @@ button { font-family: inherit; }
   width: 40px;
   height: 40px;
   border-radius: 10px;
-  border: 1px solid var(--border);
-  background: white;
+  border: 1px solid var(--nav-border);
+  background: transparent;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   flex-shrink: 0;
 }
 .fcu-hamburger-bars { width: 18px; }
-.fcu-hamburger-bars div { height: 2px; background: var(--ink); margin-bottom: 4px; }
+.fcu-hamburger-bars div { height: 2px; background: var(--nav-text); margin-bottom: 4px; }
 .fcu-hamburger-bars div:last-child { margin-bottom: 0; }
 
 .fcu-mobile-menu {
   padding: 12px 20px 20px;
-  display: flex;
   flex-direction: column;
   gap: 14px;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--nav-border);
 }
-.fcu-mobile-menu a { font-weight: 700; }
+.fcu-mobile-menu a { font-weight: 700; color: var(--nav-text); }
 .fcu-mobile-menu .fcu-btn-pill { text-align: center; }
 
 /* ---------- Hero ---------- */
@@ -679,6 +673,9 @@ button { font-family: inherit; }
   .fcu-mobile-only { display: block !important; }
   .fcu-nav-links { display: none; }
   .fcu-hamburger { display: flex !important; }
+  .fcu-logo { height: 30px; }
+  .fcu-brand-sub { font-size: 12px; }
+  .fcu-mobile-menu.fcu-mobile-only { display: flex !important; }
   .fcu-hero { padding: 48px 20px !important; }
   .fcu-section, .fcu-section-alt { padding: 56px 20px !important; }
   .fcu-hero-title { font-size: 34px !important; }
