@@ -60,7 +60,17 @@ const SAP_TRACKS = [
 const STORY_ITEMS = [
   { tag: '國際交換・南韓成均館大學', name: '財金系 高昕慈', blurb: '把握前三年打好語言與學分基礎，才能無後顧之憂地在大四整年出國交換。', photo: './assets/story-korea-exchange.jpg' },
   { tag: '2+2 雙學士・美國普渡大學', name: '電機資訊雙學士 陳證凱', blurb: '同時取得逢甲與普渡大學雙學位，形容這是「不會後悔的選擇」。', photo: './assets/story-purdue-2plus2.jpg' },
-  { tag: '國際體驗', name: '學長姐的共同心得', blurb: '在逢甲，你可以是創業家、非營利組織創辦人、國際青年組織幹部——同時也是逢甲學生。', photoHint: '建議置入：校園／海外生活照' },
+  { tag: '學生分享', name: '資訊工程系 林雨杭', blurb: '大學只有一次，用力去做每一件事吧！', photo: './assets/story-iecs014.jpg', url: 'https://www.fcu.edu.tw/share/iecs014/' },
+];
+
+const PARTNER_SCHOOLS = [
+  { name: '澳洲昆士蘭大學', en: 'The University of Queensland', desc: '澳洲八大名校之一，坐落布里斯本，2025 年於逢甲設立台灣合作基地。', url: 'https://www.uq.edu.au/' },
+  { name: '美國普渡大學', en: 'Purdue University', desc: '美國十大聯盟名校，工程與航太領域享譽全球，電機資訊雙學士合作校。', url: 'https://www.purdue.edu/' },
+  { name: '澳洲蒙納許大學', en: 'Monash University', desc: '澳洲規模最大的大學之一，商學院獲三皇冠認證，全球排名長年領先。', url: 'https://www.monash.edu/' },
+  { name: '澳洲新南威爾斯大學', en: 'UNSW Sydney', desc: '澳洲八大名校，坐落雪梨，工程與商學領域研究實力位居世界前列。', url: 'https://www.unsw.edu.au/' },
+  { name: '澳洲墨爾本皇家理工大學', en: 'RMIT University', desc: '澳洲頂尖工程與設計學府，坐落墨爾本市中心，以創新與產業鏈結聞名。', url: 'https://www.rmit.edu.au/' },
+  { name: '美國加州聖荷西州立大學', en: 'San José State University', desc: '位於矽谷心臟地帶，鄰近科技巨頭總部，商管與資訊科系實習資源豐富。', url: 'https://www.sjsu.edu/' },
+  { name: '美國加州舊金山州立大學', en: 'San Francisco State University', desc: '座落舊金山灣區，多元文化氛圍濃厚，商業與傳播學程廣受歡迎。', url: 'https://www.sfsu.edu/' },
 ];
 
 const SITE_NAV_ITEMS = [
@@ -493,8 +503,11 @@ function renderSap() {
 // ---------- stories / quick links ----------
 
 function renderStories() {
-  document.getElementById('storyGrid').innerHTML = STORY_ITEMS.map((s) => `
-    <div class="fcu-story-card">
+  document.getElementById('storyGrid').innerHTML = STORY_ITEMS.map((s) => {
+    const tag = s.url ? 'a' : 'div';
+    const linkAttrs = s.url ? `href="${esc(s.url)}" target="_blank" rel="noopener"` : '';
+    return `
+    <${tag} class="fcu-story-card" ${linkAttrs}>
       ${s.photo
         ? `<div class="fcu-story-photo fcu-story-photo-img" style="background-image:url('${esc(s.photo)}')"></div>`
         : `<div class="fcu-story-photo"><div class="fcu-story-photo-text">照片佔位框<br>${esc(s.photoHint)}</div></div>`}
@@ -503,13 +516,27 @@ function renderStories() {
         <div class="fcu-story-name">${esc(s.name)}</div>
         <div class="fcu-story-blurb">${esc(s.blurb)}</div>
       </div>
-    </div>
-  `).join('');
+    </${tag}>
+  `;
+  }).join('');
 }
 
 function renderQuickLinks() {
   document.getElementById('quickLinks').innerHTML = SITE_NAV_ITEMS.map((n) => `
     <a class="fcu-quicklink" href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.label)}</a>
+  `).join('');
+}
+
+function renderPartnerSchools() {
+  const wrap = document.getElementById('partnerSchools');
+  if (!wrap) return;
+  wrap.innerHTML = PARTNER_SCHOOLS.map((s) => `
+    <a class="fcu-partner-card" href="${esc(s.url)}" target="_blank" rel="noopener">
+      <div class="fcu-partner-name">${esc(s.name)}</div>
+      <div class="fcu-partner-en">${esc(s.en)}</div>
+      <div class="fcu-partner-desc">${esc(s.desc)}</div>
+      <div class="fcu-partner-link">前往官網 →</div>
+    </a>
   `).join('');
 }
 
@@ -562,7 +589,7 @@ function initMotion() {
       });
     });
 
-    ['.fcu-pass-row', '.fcu-story-card', '.fcu-quicklink'].forEach((sel) => {
+    ['.fcu-pass-row', '.fcu-partner-card', '.fcu-story-card', '.fcu-quicklink'].forEach((sel) => {
       if (!document.querySelector(sel)) return;
       ScrollTrigger.batch(sel, {
         start: 'top 90%',
@@ -598,6 +625,7 @@ function initMap() {
 initNav();
 initMap();
 renderSap();
+renderPartnerSchools();
 renderStories();
 renderQuickLinks();
 initMotion();

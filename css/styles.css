@@ -676,6 +676,43 @@ button { font-family: inherit; }
   font-size: 14px;
 }
 
+/* ---------- Partner schools (2+2) ---------- */
+.fcu-partner-schools {
+  max-width: 1180px;
+  margin: 72px auto 0;
+}
+.fcu-partner-schools-label {
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--brand-strong);
+  margin-bottom: 20px;
+}
+.fcu-partner-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+.fcu-partner-card {
+  display: block;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  color: inherit;
+  transition: transform .15s, box-shadow .15s;
+}
+.fcu-partner-card:hover {
+  color: inherit;
+  transform: translateY(-3px);
+  box-shadow: 0 16px 32px -20px oklch(30% 0.05 40 / 0.5);
+}
+.fcu-partner-name { font-weight: 800; font-size: 15px; color: var(--ink-strong); }
+.fcu-partner-en { font-size: 12px; color: var(--ink-soft); margin-top: 2px; margin-bottom: 10px; }
+.fcu-partner-desc { font-size: 13px; color: var(--ink-softer); line-height: 1.55; margin-bottom: 12px; }
+.fcu-partner-link { font-size: 13px; font-weight: 700; color: var(--brand-strong); }
+
 /* ---------- Stories ---------- */
 .fcu-stories-head {
   display: flex;
@@ -702,10 +739,18 @@ button { font-family: inherit; }
   gap: 24px;
 }
 .fcu-story-card {
+  display: block;
   background: white;
   border-radius: 20px;
   overflow: hidden;
   border: 1px solid var(--border);
+  color: inherit;
+  transition: transform .15s, box-shadow .15s;
+}
+a.fcu-story-card:hover {
+  color: inherit;
+  transform: translateY(-3px);
+  box-shadow: 0 16px 32px -20px oklch(30% 0.05 40 / 0.5);
 }
 .fcu-story-photo {
   aspect-ratio: 4/3;
