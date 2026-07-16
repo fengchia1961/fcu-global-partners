@@ -513,6 +513,77 @@ function renderQuickLinks() {
   `).join('');
 }
 
+// ---------- motion (GSAP) ----------
+// Purely additive: if GSAP/ScrollTrigger failed to load (blocked, offline),
+// every element is already visible via normal CSS, so we simply skip motion.
+
+function initMotion() {
+  const gsap = window.gsap;
+  if (!gsap) return;
+  const ScrollTrigger = window.ScrollTrigger;
+  if (ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+
+  const mm = gsap.matchMedia();
+
+  mm.add('(prefers-reduced-motion: reduce)', () => {
+    gsap.set(
+      '.fcu-eyebrow, .fcu-hero-title, .fcu-hero-sub, .fcu-hero-ctas > *, .fcu-stats-row > *, .fcu-hero-globe, .ed-head, #exchange .fcu-exchange-grid > div, .fcu-story-card, .fcu-quicklink, .fcu-footer-inner > *',
+      { clearProps: 'all' }
+    );
+  });
+
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
+    const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    heroTl
+      .from('.fcu-eyebrow', { autoAlpha: 0, y: 16, duration: 0.5 })
+      .from('.fcu-hero-title', { autoAlpha: 0, y: 24, duration: 0.7 }, '-=0.3')
+      .from('.fcu-hero-sub', { autoAlpha: 0, y: 16, duration: 0.6 }, '-=0.4')
+      .from('.fcu-hero-ctas > *', { autoAlpha: 0, y: 16, duration: 0.5, stagger: 0.1 }, '-=0.35')
+      .from('.fcu-stats-row > *', { autoAlpha: 0, y: 16, duration: 0.5, stagger: 0.1 }, '-=0.3')
+      .from('.fcu-hero-globe', { autoAlpha: 0, y: 24, scale: 0.97, duration: 0.8 }, '-=0.6');
+
+    if (!ScrollTrigger) return () => heroTl.kill();
+
+    const singleReveals = [
+      '#sap .ed-head',
+      '#exchange .fcu-exchange-grid > div',
+      '#exchange .fcu-placeholder',
+      '#stories .fcu-stories-head',
+    ];
+    singleReveals.forEach((sel) => {
+      const el = document.querySelector(sel);
+      if (!el) return;
+      gsap.from(el, {
+        autoAlpha: 0,
+        y: 30,
+        duration: 0.7,
+        ease: 'power2.out',
+        scrollTrigger: { trigger: el, start: 'top 85%', once: true },
+      });
+    });
+
+    ['.fcu-pass-row', '.fcu-story-card', '.fcu-quicklink'].forEach((sel) => {
+      if (!document.querySelector(sel)) return;
+      ScrollTrigger.batch(sel, {
+        start: 'top 90%',
+        once: true,
+        onEnter: (batch) => gsap.from(batch, { autoAlpha: 0, y: 24, duration: 0.6, stagger: 0.08, ease: 'power2.out' }),
+      });
+    });
+
+    gsap.from('.fcu-footer-inner > *', {
+      autoAlpha: 0,
+      y: 24,
+      duration: 0.6,
+      stagger: 0.1,
+      ease: 'power2.out',
+      scrollTrigger: { trigger: '.fcu-footer', start: 'top 90%', once: true },
+    });
+
+    return () => {};
+  });
+}
+
 // ---------- init ----------
 
 function initMap() {
@@ -529,3 +600,4 @@ initMap();
 renderSap();
 renderStories();
 renderQuickLinks();
+initMotion();

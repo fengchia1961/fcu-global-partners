@@ -7,8 +7,10 @@
 <meta name="description" content="逢甲大學全球超過 260 所姐妹校，交換、雙聯學位、海外實習——把大學生活活成全世界的舞台。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./css/styles.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 </head>
 <body>
 <div class="fcu-page">
@@ -18,7 +20,6 @@
     <div class="fcu-nav-inner">
       <div class="fcu-brand">
         <img class="fcu-logo" src="./assets/fcu-logo-white.png" alt="逢甲大學 Feng Chia University" width="482" height="158">
-        <span class="fcu-brand-sub">全球姐妹校</span>
       </div>
       <nav class="fcu-nav-links">
         <a href="#map">世界地圖</a>
@@ -40,76 +41,81 @@
     </div>
   </header>
 
-  <!-- HERO -->
-  <section class="fcu-hero">
-    <div class="fcu-eyebrow">給剛考完分科測驗的你</div>
-    <h1 class="fcu-hero-title">成就每位學生，獨一無二的光</h1>
-    <p class="fcu-hero-sub">在逢甲，你可以是創業家、非營利組織創辦人、國際青年組織幹部——同時也是逢甲學生。全球超過 260 所姐妹校，帶你把大學生活活成全世界的舞台。</p>
-    <div class="fcu-hero-ctas">
-      <a class="fcu-btn-primary" href="#map">探索姐妹校世界地圖 →</a>
-      <a class="fcu-btn-secondary" href="#exchange">認識 2+2 雙學士</a>
-    </div>
-    <div class="fcu-stats-row">
-      <div>
-        <div class="fcu-num fcu-stat-num">276</div>
-        <div class="fcu-stat-label">所海外姐妹校</div>
-      </div>
-      <div>
-        <div class="fcu-num fcu-stat-num">57</div>
-        <div class="fcu-stat-label">個國家／地區</div>
-      </div>
-      <div>
-        <div class="fcu-num fcu-stat-num">145</div>
-        <div class="fcu-stat-label">校簽有交換合約 ◎</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- WORLD MAP -->
-  <section id="map" class="fcu-section">
-    <div class="fcu-section-head">
-      <h2>姐妹校世界地圖</h2>
-      <p>拖曳旋轉地球，點各洲圓點看學校名單。◎ 代表已簽署交換合約，可直接申請交換。</p>
-    </div>
-
-    <div class="fcu-globe-wrap">
-      <div class="fcu-globe-stage">
-        <canvas id="globeCanvas" class="fcu-globe-canvas" width="760" height="760"></canvas>
-        <div id="continentPins"></div>
-        <div id="homePin" class="fcu-home-pin">
-          <div class="fcu-home-pulse-wrap">
-            <div class="fcu-home-pulse"></div>
-            <div class="fcu-home-dot"></div>
-          </div>
-          <div class="fcu-home-label">逢甲大學・台中</div>
+  <!-- HERO + WORLD MAP -->
+  <section id="map" class="fcu-hero">
+    <div class="fcu-hero-grid">
+      <div class="fcu-hero-copy">
+        <div class="fcu-eyebrow">給剛考完分科測驗的你</div>
+        <h1 class="fcu-hero-title">成就每位學生，<br>獨一無二的光</h1>
+        <p class="fcu-hero-sub">在逢甲，你可以是創業家、非營利組織創辦人、國際青年組織幹部——同時也是逢甲學生。全球超過 260 所姐妹校，帶你把大學生活活成全世界的舞台。</p>
+        <div class="fcu-hero-ctas">
+          <a class="fcu-btn-primary" href="#sap">認識移動路徑 →</a>
+          <a class="fcu-btn-secondary" href="#exchange">認識 2+2 雙學士</a>
         </div>
-        <div id="lonReadout" class="fcu-lon-readout"></div>
-      </div>
-
-      <div id="legend" class="fcu-legend"></div>
-
-      <div id="panelOverlay" class="fcu-panel-overlay">
-        <div id="panel" class="fcu-panel">
-          <div class="fcu-panel-head">
-            <div id="panelTitle" class="fcu-panel-title"></div>
-            <button id="panelClose" class="fcu-panel-close" aria-label="關閉">✕</button>
+        <div class="fcu-stats-row">
+          <div>
+            <div class="fcu-num fcu-stat-num">276</div>
+            <div class="fcu-stat-label">所海外姐妹校</div>
           </div>
-          <div id="panelMeta" class="fcu-panel-meta"></div>
-          <div id="panelCountries"></div>
+          <div>
+            <div class="fcu-num fcu-stat-num">57</div>
+            <div class="fcu-stat-label">個國家／地區</div>
+          </div>
+          <div>
+            <div class="fcu-num fcu-stat-num">145</div>
+            <div class="fcu-stat-label">校簽有交換合約 ◎</div>
+          </div>
         </div>
       </div>
+
+      <div class="fcu-hero-globe">
+        <div class="fcu-globe-kicker">
+          <span class="fcu-globe-kicker-index">01</span>
+          <span class="fcu-globe-kicker-label">姐妹校世界地圖<br><span class="fcu-globe-kicker-en">Partner Schools, Worldwide</span></span>
+        </div>
+
+        <div class="fcu-globe-stage">
+          <canvas id="globeCanvas" class="fcu-globe-canvas" width="760" height="760"></canvas>
+          <div id="continentPins"></div>
+          <div id="homePin" class="fcu-home-pin">
+            <div class="fcu-home-pulse-wrap">
+              <div class="fcu-home-pulse"></div>
+              <div class="fcu-home-dot"></div>
+            </div>
+            <div class="fcu-home-label">逢甲大學・台中</div>
+          </div>
+          <div id="lonReadout" class="fcu-lon-readout"></div>
+        </div>
+
+        <div id="legend" class="fcu-legend"></div>
+        <p class="fcu-globe-hint">拖曳旋轉地球，點各洲圓點看學校名單。◎ 代表已簽署交換合約，可直接申請交換。</p>
+
+        <!-- mobile accordion -->
+        <div id="accordion" class="fcu-accordion fcu-mobile-only"></div>
+      </div>
     </div>
 
-    <!-- mobile accordion -->
-    <div id="accordion" class="fcu-accordion fcu-mobile-only"></div>
+    <div id="panelOverlay" class="fcu-panel-overlay">
+      <div id="panel" class="fcu-panel">
+        <div class="fcu-panel-head">
+          <div id="panelTitle" class="fcu-panel-title"></div>
+          <button id="panelClose" class="fcu-panel-close" aria-label="關閉">✕</button>
+        </div>
+        <div id="panelMeta" class="fcu-panel-meta"></div>
+        <div id="panelCountries"></div>
+      </div>
+    </div>
   </section>
 
   <!-- SAP PATHWAY -->
   <section id="sap" class="fcu-section">
-    <div class="fcu-section-head">
-      <h2>逢甲學生國際移動路徑圖</h2>
-      <div class="fcu-sap-sub">Study Abroad Program，SAP</div>
-      <p>從大一到碩博士，每個階段都有出發的方式。每條路徑是一張機票——點擊展開說明。</p>
+    <div class="ed-head">
+      <div class="ed-head-index">02</div>
+      <div class="ed-head-body">
+        <div class="ed-head-kicker">Study Abroad Program, SAP</div>
+        <h2 class="ed-head-title">逢甲學生<br>國際移動路徑圖</h2>
+        <p class="ed-head-desc">從大一到碩博士，每個階段都有出發的方式。每條路徑是一張機票——點擊展開說明。</p>
+      </div>
     </div>
 
     <div id="sapChips" class="fcu-sap-chips"></div>
@@ -124,8 +130,9 @@
   <section id="exchange" class="fcu-section-alt">
     <div class="fcu-exchange-grid">
       <div>
+        <div class="ed-head-index ed-head-index--inline">03</div>
         <div class="fcu-exchange-badge">全台首例・2014年創辦</div>
-        <h2 class="fcu-exchange-title">2+2 國際雙學士，一次拿兩張畢業證書</h2>
+        <h2 class="fcu-exchange-title">2+2 國際雙學士，<br>一次拿兩張畢業證書</h2>
         <p class="fcu-exchange-body">逢甲大學國際科技與管理學院是全台最早開辦 2+2 國際雙學士學位學程的學校，合作對象包括美國普渡大學、澳洲昆士蘭大學、蒙納許大學、皇家墨爾本理工大學等世界名校。前兩年在台灣打底，後兩年赴海外就讀，同時取得逢甲與海外大學兩張學位證書。</p>
         <div class="fcu-exchange-stats">
           <div><div class="fcu-num fcu-exchange-stat-num">7</div><div class="fcu-exchange-stat-label">所合作名校</div></div>
@@ -148,7 +155,11 @@
   <section id="stories" class="fcu-section-alt">
     <div style="max-width:1200px; margin:0 auto;">
       <div class="fcu-stories-head">
-        <h2>學生愛分享</h2>
+        <div class="fcu-stories-head-main">
+          <div class="ed-head-index ed-head-index--inline">04</div>
+          <div class="fcu-stories-head-kicker">Student Stories</div>
+          <h2>學生愛分享</h2>
+        </div>
         <a class="fcu-stories-more" href="https://www.fcu.edu.tw/share/" target="_blank" rel="noopener">看更多分享 →</a>
       </div>
       <div id="storyGrid" class="fcu-story-grid"></div>
