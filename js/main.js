@@ -58,8 +58,8 @@ const SAP_TRACKS = [
 ];
 
 const STORY_ITEMS = [
-  { tag: '國際交換・南韓成均館大學', name: '財金系 高昕慈', blurb: '把握前三年打好語言與學分基礎，才能無後顧之憂地在大四整年出國交換。', photoHint: '建議置入：交換學生照片' },
-  { tag: '2+2 雙學士・美國普渡大學', name: '電機資訊雙學士 陳證凱', blurb: '同時取得逢甲與普渡大學雙學位，形容這是「不會後悔的選擇」。', photoHint: '建議置入：雙學位學生照片' },
+  { tag: '國際交換・南韓成均館大學', name: '財金系 高昕慈', blurb: '把握前三年打好語言與學分基礎，才能無後顧之憂地在大四整年出國交換。', photo: './assets/story-korea-exchange.jpg' },
+  { tag: '2+2 雙學士・美國普渡大學', name: '電機資訊雙學士 陳證凱', blurb: '同時取得逢甲與普渡大學雙學位，形容這是「不會後悔的選擇」。', photo: './assets/story-purdue-2plus2.jpg' },
   { tag: '國際體驗', name: '學長姐的共同心得', blurb: '在逢甲，你可以是創業家、非營利組織創辦人、國際青年組織幹部——同時也是逢甲學生。', photoHint: '建議置入：校園／海外生活照' },
 ];
 
@@ -495,9 +495,9 @@ function renderSap() {
 function renderStories() {
   document.getElementById('storyGrid').innerHTML = STORY_ITEMS.map((s) => `
     <div class="fcu-story-card">
-      <div class="fcu-story-photo">
-        <div class="fcu-story-photo-text">照片佔位框<br>${esc(s.photoHint)}</div>
-      </div>
+      ${s.photo
+        ? `<div class="fcu-story-photo fcu-story-photo-img" style="background-image:url('${esc(s.photo)}')"></div>`
+        : `<div class="fcu-story-photo"><div class="fcu-story-photo-text">照片佔位框<br>${esc(s.photoHint)}</div></div>`}
       <div class="fcu-story-body">
         <div class="fcu-story-tag">${esc(s.tag)}</div>
         <div class="fcu-story-name">${esc(s.name)}</div>

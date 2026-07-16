@@ -66,9 +66,9 @@ button { font-family: inherit; }
   border-bottom: 1px solid var(--nav-border);
 }
 .fcu-nav-inner {
-  max-width: 1200px;
+  max-width: 1180px;
   margin: 0 auto;
-  padding: 14px 24px;
+  padding: 14px 32px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -84,7 +84,7 @@ button { font-family: inherit; }
   white-space: nowrap;
 }
 .fcu-logo {
-  height: 46px;
+  height: 55px;
   width: auto;
   flex-shrink: 0;
   display: block;
@@ -133,8 +133,8 @@ button { font-family: inherit; }
 
 /* ---------- Hero (merged with world map) ---------- */
 .fcu-hero {
-  padding: 64px 24px 88px;
-  max-width: 1280px;
+  padding: 64px 32px 96px;
+  max-width: 1180px;
   margin: 0 auto;
 }
 .fcu-hero-grid {
@@ -215,6 +215,20 @@ button { font-family: inherit; }
 .fcu-stat-label {
   font-size: 14px;
   color: var(--ink-soft);
+}
+
+/* ---------- Section shells ---------- */
+.fcu-section {
+  padding: 104px 32px;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+.fcu-section-alt {
+  padding: 104px 32px;
+  background: var(--bg-alt);
+}
+#stories {
+  border-top: 1px solid oklch(85% 0.02 55);
 }
 
 /* ---------- Editorial section head (kicker + big index number) ---------- */
@@ -537,7 +551,7 @@ button { font-family: inherit; }
 }
 .fcu-chip:hover { transform: scale(1.05); }
 
-.fcu-pass-list { display: flex; flex-direction: column; }
+.fcu-pass-list { display: flex; flex-direction: column; max-width: 920px; }
 .fcu-pass-row {
   display: grid;
   grid-template-columns: 56px 1fr;
@@ -613,7 +627,7 @@ button { font-family: inherit; }
 
 /* ---------- Exchange / 2+2 ---------- */
 .fcu-exchange-grid {
-  max-width: 1200px;
+  max-width: 1180px;
   margin: 0 auto;
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
@@ -703,6 +717,7 @@ button { font-family: inherit; }
   padding: 16px;
 }
 .fcu-story-photo-text { font-family: monospace; font-size: 12px; color: var(--placeholder-mono); }
+.fcu-story-photo-img { background-size: cover; background-position: center; padding: 0; }
 .fcu-story-body { padding: 20px; }
 .fcu-story-tag { font-size: 12px; font-weight: 700; color: var(--brand-strong); margin-bottom: 6px; }
 .fcu-story-name { font-weight: 800; font-size: 16px; color: var(--ink-strong); margin-bottom: 8px; }
@@ -723,7 +738,7 @@ button { font-family: inherit; }
 
 /* ---------- Footer ---------- */
 .fcu-footer {
-  padding: 64px 24px;
+  padding: 96px 24px 64px;
   background: var(--footer-bg);
   color: white;
 }
@@ -748,7 +763,7 @@ button { font-family: inherit; }
   .fcu-mobile-only { display: block !important; }
   .fcu-nav-links { display: none; }
   .fcu-hamburger { display: flex !important; }
-  .fcu-logo { height: 36px; }
+  .fcu-logo { height: 43px; }
   .fcu-mobile-menu.fcu-mobile-only[hidden] { display: none !important; }
   .fcu-mobile-menu.fcu-mobile-only:not([hidden]) { display: flex !important; }
   .fcu-hero { padding: 40px 20px 56px !important; }
