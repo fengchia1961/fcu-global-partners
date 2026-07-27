@@ -670,6 +670,7 @@ button { font-family: inherit; }
   text-align: center;
   padding: 24px;
 }
+.fcu-placeholder-img { background-size: cover; background-position: center 35%; padding: 0; }
 .fcu-placeholder-text {
   font-family: monospace;
   color: var(--placeholder-mono);
