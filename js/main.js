@@ -79,6 +79,65 @@ const PARTNER_SCHOOLS = [
   { name: '美國加州舊金山州立大學', en: 'San Francisco State University', desc: '座落舊金山灣區，多元文化氛圍濃厚，商業與傳播學程廣受歡迎。', url: 'https://www.sfsu.edu/' },
 ];
 
+const NEWS_ITEMS = [
+  {
+    date: '2026.07.23',
+    title: '首赴希臘愛琴海！建築專業學院三度攜手英國AA建築聯盟學院辦國際工作營',
+    desc: '建築專業學院與英國AA建築聯盟學院合作邁入第三年，7月2日至12日於希臘愛琴海群島展開兩週田野創作，並與雅典科技大學建築系正式展開學術交流。',
+    url: 'https://www.fcu.edu.tw/news/2026072301/',
+    photoHint: '建議置入：希臘愛琴海工作營照片',
+  },
+  {
+    date: '2026.07.22',
+    title: '與義大利杜林理工大學合辦首屆資安暨微電子國際暑期學校',
+    desc: '7月6日至10日，9名逢甲資訊電機學院學生與27名義大利學生共同參與，近距離參觀義大利首部造價約100萬歐元的IQM五位元超導量子電腦。',
+    url: 'https://www.fcu.edu.tw/news/2026072202/',
+    photoHint: '建議置入：暑期學校交流照片',
+  },
+  {
+    date: '2026.07.09',
+    title: '逢甲×九州大學雙邊國際跨域交流工作坊 簽署雙聯碩士合作意向書',
+    desc: '工程與科學學院院長王啟昌率10位師長、21位學生赴日本九州大學，展開三天跨域交流工作坊，深化長達13年的材料領域合作淵源。',
+    url: 'https://www.fcu.edu.tw/news/2026070901/',
+    photoHint: '建議置入：九州大學工作坊照片',
+  },
+  {
+    date: '2026.03.23',
+    title: '深化台澳高教合作 澳洲昆士蘭大學「UQ INFO DAY 2026」逢甲登場',
+    desc: '全球前50強、澳洲八大名校昆士蘭大學年度留學盛事再度登場，是 UQ Global Connect–Taiwan 基地成立後中部地區唯一的官方資訊日。',
+    url: 'https://www.fcu.edu.tw/news/2026032303/',
+    photoHint: '建議置入：UQ INFO DAY 現場照片',
+  },
+  {
+    date: '2025.08.21',
+    title: '跨文化洗禮！建築專業學院學生赴美、印實習體驗多元設計語言',
+    desc: '7位學生透過教育部「學海築夢」計畫，分赴美國與印度執行建築細部結構隔熱材料應用與設計實務實習，直接接軌國際職場。',
+    url: 'https://www.fcu.edu.tw/news/2025082104/',
+    photoHint: '建議置入：海外實習照片',
+  },
+  {
+    date: '2025.08.14',
+    title: '逢甲學生於葡萄牙 2025 EIA 創業高峰會抱回最大獎與 Top Team 雙料佳績',
+    desc: '三週高強度國際創業挑戰匯聚全球30多所頂尖大學、350多名學生，由45位業界導師全程指導，逢甲團隊在激烈競爭中脫穎而出。',
+    url: 'https://www.fcu.edu.tw/news/2025081401/',
+    photoHint: '建議置入：EIA 競賽照片',
+  },
+  {
+    date: '2025.08.14',
+    title: '逢甲學子跨海築夢 新南向計畫深入泰北實習與公益並行',
+    desc: '16位學生在兩位教授帶領下遠赴泰國近兩個月，落實教育部新南向學海築夢精神，將永續理念與人文關懷帶入泰北校園與社區。',
+    url: 'https://www.fcu.edu.tw/news/2025081403/',
+    photoHint: '建議置入：泰北實習照片',
+  },
+  {
+    date: '2025.07.24',
+    title: '跨越萬里遠赴西非 六位師生展開布吉納法索永續之旅',
+    desc: '土木、電子、都市計畫與電機工程學系五位學生跨越逾一萬公里抵達瓦加杜古，展開為期一個月的海外實習，推動環保技術與農村發展。',
+    url: 'https://www.fcu.edu.tw/news/2025072401/',
+    photoHint: '建議置入：布吉納法索實習照片',
+  },
+];
+
 const SITE_NAV_ITEMS = [
   { label: '招生', url: 'https://www.fcu.edu.tw/apply/' },
   { label: '逢甲挺你 跨域學習', url: 'https://focus.fcu.edu.tw/cross/' },
@@ -502,7 +561,23 @@ function renderSap() {
   });
 }
 
-// ---------- stories / quick links ----------
+// ---------- news / stories / quick links ----------
+
+function renderNews() {
+  const wrap = document.getElementById('newsGrid');
+  if (!wrap) return;
+  wrap.innerHTML = NEWS_ITEMS.map((n) => `
+    <a class="fcu-news-card" href="${esc(n.url)}" target="_blank" rel="noopener">
+      <div class="fcu-news-photo"><div class="fcu-news-photo-text">照片佔位框<br>${esc(n.photoHint)}</div></div>
+      <div class="fcu-news-body">
+        <div class="fcu-news-date">${esc(n.date)}</div>
+        <div class="fcu-news-title">${esc(n.title)}</div>
+        <div class="fcu-news-desc">${esc(n.desc)}</div>
+        <div class="fcu-news-link">閱讀全文 →</div>
+      </div>
+    </a>
+  `).join('');
+}
 
 function renderStories() {
   document.getElementById('storyGrid').innerHTML = STORY_ITEMS.map((s) => {
@@ -546,7 +621,7 @@ function renderPartnerSchools() {
 // Purely additive: if GSAP/ScrollTrigger failed to load (blocked, offline),
 // every element is already visible via normal CSS, so we simply skip motion.
 
-const MOTION_TARGETS_SELECTOR = '.fcu-eyebrow, .fcu-hero-title, .fcu-hero-sub, .fcu-hero-ctas > *, .fcu-stats-row > *, .fcu-hero-globe, .ed-head, #exchange .fcu-exchange-grid > div, #exchange .fcu-placeholder, #stories .fcu-stories-head, .fcu-pass-row, .fcu-partner-card, .fcu-story-card, .fcu-quicklink, .fcu-footer-inner > *';
+const MOTION_TARGETS_SELECTOR = '.fcu-eyebrow, .fcu-hero-title, .fcu-hero-sub, .fcu-hero-ctas > *, .fcu-stats-row > *, .fcu-hero-globe, .ed-head, #exchange .fcu-exchange-grid > div, #exchange .fcu-placeholder, #stories .fcu-stories-head, .fcu-pass-row, .fcu-partner-card, .fcu-news-card, .fcu-story-card, .fcu-quicklink, .fcu-footer-inner > *';
 
 function initMotion() {
   const gsap = window.gsap;
@@ -591,7 +666,7 @@ function initMotion() {
         });
       });
 
-      ['.fcu-pass-row', '.fcu-partner-card', '.fcu-story-card', '.fcu-quicklink'].forEach((sel) => {
+      ['.fcu-pass-row', '.fcu-partner-card', '.fcu-news-card', '.fcu-story-card', '.fcu-quicklink'].forEach((sel) => {
         if (!document.querySelector(sel)) return;
         ScrollTrigger.batch(sel, {
           start: 'top 95%',
@@ -656,6 +731,7 @@ initNav();
 initMap();
 renderSap();
 renderPartnerSchools();
+renderNews();
 renderStories();
 renderQuickLinks();
 initMotion();

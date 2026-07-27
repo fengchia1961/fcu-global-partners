@@ -227,9 +227,6 @@ button { font-family: inherit; }
   padding: 104px 32px;
   background: var(--bg-alt);
 }
-#stories {
-  border-top: 1px solid oklch(85% 0.02 55);
-}
 
 /* ---------- Editorial section head (kicker + big index number) ---------- */
 .ed-head {
@@ -713,6 +710,42 @@ button { font-family: inherit; }
 .fcu-partner-en { font-size: 12px; color: var(--ink-soft); margin-top: 2px; margin-bottom: 10px; }
 .fcu-partner-desc { font-size: 13px; color: var(--ink-softer); line-height: 1.55; margin-bottom: 12px; }
 .fcu-partner-link { font-size: 13px; font-weight: 700; color: var(--brand-strong); }
+
+/* ---------- News ---------- */
+.fcu-news-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+.fcu-news-card {
+  display: block;
+  background: white;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  color: inherit;
+  transition: transform .15s, box-shadow .15s;
+}
+.fcu-news-card:hover {
+  color: inherit;
+  transform: translateY(-3px);
+  box-shadow: 0 16px 32px -20px oklch(30% 0.05 40 / 0.5);
+}
+.fcu-news-photo {
+  aspect-ratio: 4/3;
+  background: repeating-linear-gradient(135deg, oklch(92% 0.04 40), oklch(92% 0.04 40) 10px, oklch(96% 0.02 45) 10px, oklch(96% 0.02 45) 20px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 16px;
+}
+.fcu-news-photo-text { font-family: monospace; font-size: 11px; color: var(--placeholder-mono); }
+.fcu-news-body { padding: 18px; }
+.fcu-news-date { font-size: 12px; font-weight: 700; letter-spacing: 1px; color: var(--brand-strong); margin-bottom: 6px; }
+.fcu-news-title { font-weight: 800; font-size: 15px; line-height: 1.4; color: var(--ink-strong); margin-bottom: 8px; }
+.fcu-news-desc { font-size: 13px; color: var(--ink-soft); line-height: 1.6; margin-bottom: 12px; }
+.fcu-news-link { font-size: 13px; font-weight: 700; color: var(--brand-strong); }
 
 /* ---------- Stories ---------- */
 .fcu-stories-head {
