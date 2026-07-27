@@ -25,12 +25,18 @@ const SAP_YEARS = ['大一', '大二', '大三', '大四', '碩博士'];
 
 const SAP_TRACKS = [
   {
+    id: 'preflight', name: '行前準備',
+    bg: 'oklch(75% 0.13 85)', tint: 'oklch(94% 0.05 85)', dark: 'oklch(48% 0.12 80)',
+    items: [
+      { id: 'prep', name: '行前四大準備', start: 1, end: 2, term: '行前準備', window: '各學系', desc: '出發前先養成四種能力：多元文化生活適應能力、外語溝通能力、跨文化合作能力、學系基礎專業知識。' },
+    ],
+  },
+  {
     id: 'pro', name: '專業培育',
     bg: 'oklch(72% 0.15 60)', tint: 'oklch(93% 0.05 70)', dark: 'oklch(45% 0.13 55)',
     items: [
-      { id: 'prep', name: '行前四大準備', start: 1, end: 2, term: '行前準備', window: '各學系', desc: '出發前先養成四種能力：多元文化生活適應能力、外語溝通能力、跨文化合作能力、學系基礎專業知識。' },
       { id: 'dual', name: '雙聯學制（學位）', start: 2, end: 4, term: '長期交流', window: '系所、國際處', desc: '同時取得逢甲與海外姐妹校兩張學位證書，例如 2+2 國際雙學士。' },
-      { id: 'exch', name: '交換學生（學位）', start: 2, end: 4, term: '長期交流', window: '系所、國際處', desc: '赴簽有交換合約（◎）的姐妹校交換一學期至一年，學分可採認回逢甲。' },
+      { id: 'exch', name: '交換學生（學位）', start: 2, end: 4, term: '長期交流', window: '系所、國際處', desc: '赴簽有交換合約（⇄）的姐妹校交換一學期至一年，學分可採認回逢甲。' },
       { id: 'intern', name: '海外實習', start: 2, end: 4, term: '短期交流', window: '系所、學務處', desc: '利用寒暑假或學期期間赴海外企業與機構實習，累積國際職場經驗。' },
       { id: 'mobileTeach', name: '海外移地教學', start: 3, end: 4, term: '短期交流', window: '系所', desc: '跟著課程一起出國，短期移地上課、參訪與實作。' },
       { id: 'comp', name: '國際競賽', start: 2, end: 4, term: '短期交流', window: '系所', desc: '組隊參加國際競賽，把你的作品帶上世界舞台。' },
@@ -74,15 +80,11 @@ const PARTNER_SCHOOLS = [
 ];
 
 const SITE_NAV_ITEMS = [
-  { label: '招生總覽', url: 'https://www.fcu.edu.tw/apply/' },
-  { label: '學習', url: 'https://www.fcu.edu.tw/undergraduate/' },
-  { label: '產研', url: 'https://www.fcu.edu.tw/research/' },
-  { label: '生活', url: 'https://www.fcu.edu.tw/clubs/' },
-  { label: '財務', url: 'https://www.fcu.edu.tw/finance/' },
-  { label: '新聞與活動', url: 'https://www.fcu.edu.tw/release/' },
-  { label: '對外重要服務', url: 'https://www.fcu.edu.tw/service/' },
-  { label: '單位組織', url: 'https://www.fcu.edu.tw/organization/' },
-  { label: '認識逢甲', url: 'https://www.fcu.edu.tw/about/' },
+  { label: '招生', url: 'https://www.fcu.edu.tw/apply/' },
+  { label: '逢甲挺你 跨域學習', url: 'https://focus.fcu.edu.tw/cross/' },
+  { label: '蘋果WWDC-Swift學生挑戰賽 逢甲六度登榜', url: 'https://focus.fcu.edu.tw/wwdc/' },
+  { label: '國科會大專生計畫 逢甲私校第一', url: 'https://focus.fcu.edu.tw/csrc/' },
+  { label: '逢甲大學共善樓', url: 'https://focus.fcu.edu.tw/virtuosihall' },
 ];
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -109,7 +111,7 @@ function buildContinents() {
     const countries = c.countries
       .map((country) => ({
         name: country.country_or_region,
-        schools: country.schools.map((s) => ({ zh: s.zh, en: s.en, mark: s.exchange ? '◎' : '·' })),
+        schools: country.schools.map((s) => ({ zh: s.zh, en: s.en, mark: s.exchange ? '⇄' : '·' })),
       }))
       .filter((country) => country.schools.length > 0);
     const count = countries.reduce((sum, co) => sum + co.schools.length, 0);
@@ -469,7 +471,7 @@ function renderSap() {
         <button class="fcu-pass" data-id="${p.id}">
           <div class="fcu-pass-stripe" style="background:${p.color};"></div>
           <div class="fcu-pass-body">
-            <div class="fcu-pass-track" style="color:${p.color};">${esc(p.trackName)}・${esc(p.term)}</div>
+            <div class="fcu-pass-track" style="color:${p.color};">${p.trackName === p.term ? esc(p.trackName) : esc(p.trackName) + '・' + esc(p.term)}</div>
             <div class="fcu-pass-name">${esc(p.name)}</div>
             <div class="fcu-pass-route">
               <div class="fcu-num fcu-pass-year">${p.startLabel}</div>
