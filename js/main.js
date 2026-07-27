@@ -1,6 +1,7 @@
-import { SCHOOLS_DATA } from '../data/schools-data.js';
-
 // ---------- static data ----------
+// SCHOOLS_DATA is provided globally by data/schools-data.js, loaded via a
+// plain <script> tag before this file (not an ES module import) so the
+// page also works when opened directly from disk via file://.
 
 const CONTINENT_META = {
   americas: { zh: '美洲', en: 'Americas', color: 'oklch(68% 0.15 40)', lon: -100, lat: 40 },
@@ -458,15 +459,14 @@ function initGlobe() {
   });
   io.observe(canvas);
 
-  fetch('./data/world-coastlines.json')
-    .then((r) => r.json())
-    .then((rings) => {
-      globe.rings = rings.map(([lons, lats]) => ({
-        lons: Float32Array.from(lons),
-        lats: Float32Array.from(lats),
-      }));
-    })
-    .catch(() => {});
+  // WORLD_COASTLINES is provided globally by data/world-coastlines.js (a plain
+  // <script>, not fetched) so this also works when opened via file://.
+  if (typeof WORLD_COASTLINES !== 'undefined') {
+    globe.rings = WORLD_COASTLINES.map(([lons, lats]) => ({
+      lons: Float32Array.from(lons),
+      lats: Float32Array.from(lats),
+    }));
+  }
 
   globe.raf = requestAnimationFrame(rafTick);
 }
