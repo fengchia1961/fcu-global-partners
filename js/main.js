@@ -106,35 +106,35 @@ const NEWS_ITEMS = [
     title: '深化台澳高教合作 澳洲昆士蘭大學「UQ INFO DAY 2026」逢甲登場',
     desc: '全球前50強、澳洲八大名校昆士蘭大學年度留學盛事再度登場，是 UQ Global Connect–Taiwan 基地成立後中部地區唯一的官方資訊日。',
     url: 'https://www.fcu.edu.tw/news/2026032303/',
-    photoHint: '建議置入：UQ INFO DAY 現場照片',
+    photo: './assets/news-uq-infoday.jpg',
   },
   {
     date: '2025.08.21',
     title: '跨文化洗禮！建築專業學院學生赴美、印實習體驗多元設計語言',
     desc: '7位學生透過教育部「學海築夢」計畫，分赴美國與印度執行建築細部結構隔熱材料應用與設計實務實習，直接接軌國際職場。',
     url: 'https://www.fcu.edu.tw/news/2025082104/',
-    photoHint: '建議置入：海外實習照片',
+    photo: './assets/news-india-architecture.jpg',
   },
   {
     date: '2025.08.14',
     title: '逢甲學生於葡萄牙 2025 EIA 創業高峰會抱回最大獎與 Top Team 雙料佳績',
     desc: '三週高強度國際創業挑戰匯聚全球30多所頂尖大學、350多名學生，由45位業界導師全程指導，逢甲團隊在激烈競爭中脫穎而出。',
     url: 'https://www.fcu.edu.tw/news/2025081401/',
-    photoHint: '建議置入：EIA 競賽照片',
+    photo: './assets/news-eia-porto.jpg',
   },
   {
     date: '2025.08.14',
     title: '逢甲學子跨海築夢 新南向計畫深入泰北實習與公益並行',
     desc: '16位學生在兩位教授帶領下遠赴泰國近兩個月，落實教育部新南向學海築夢精神，將永續理念與人文關懷帶入泰北校園與社區。',
     url: 'https://www.fcu.edu.tw/news/2025081403/',
-    photoHint: '建議置入：泰北實習照片',
+    photo: './assets/news-thailand.jpg',
   },
   {
     date: '2025.07.24',
     title: '跨越萬里遠赴西非 六位師生展開布吉納法索永續之旅',
     desc: '土木、電子、都市計畫與電機工程學系五位學生跨越逾一萬公里抵達瓦加杜古，展開為期一個月的海外實習，推動環保技術與農村發展。',
     url: 'https://www.fcu.edu.tw/news/2025072401/',
-    photoHint: '建議置入：布吉納法索實習照片',
+    photo: './assets/news-burkina.jpg',
   },
 ];
 
@@ -568,7 +568,9 @@ function renderNews() {
   if (!wrap) return;
   wrap.innerHTML = NEWS_ITEMS.map((n) => `
     <a class="fcu-news-card" href="${esc(n.url)}" target="_blank" rel="noopener">
-      <div class="fcu-news-photo"><div class="fcu-news-photo-text">照片佔位框<br>${esc(n.photoHint)}</div></div>
+      ${n.photo
+        ? `<div class="fcu-news-photo fcu-news-photo-img" style="background-image:url('${esc(n.photo)}')"></div>`
+        : `<div class="fcu-news-photo"><div class="fcu-news-photo-text">照片佔位框<br>${esc(n.photoHint)}</div></div>`}
       <div class="fcu-news-body">
         <div class="fcu-news-date">${esc(n.date)}</div>
         <div class="fcu-news-title">${esc(n.title)}</div>
@@ -577,6 +579,32 @@ function renderNews() {
       </div>
     </a>
   `).join('');
+}
+
+function initNewsCarousel() {
+  const scroller = document.getElementById('newsGrid');
+  const prevBtn = document.getElementById('newsPrev');
+  const nextBtn = document.getElementById('newsNext');
+  if (!scroller || !prevBtn || !nextBtn) return;
+
+  const step = () => {
+    const card = scroller.querySelector('.fcu-news-card');
+    if (!card) return scroller.clientWidth * 0.8;
+    const style = getComputedStyle(scroller);
+    return card.getBoundingClientRect().width + parseFloat(style.gap || '20');
+  };
+
+  prevBtn.addEventListener('click', () => scroller.scrollBy({ left: -step(), behavior: 'smooth' }));
+  nextBtn.addEventListener('click', () => scroller.scrollBy({ left: step(), behavior: 'smooth' }));
+
+  const updateArrows = () => {
+    const max = scroller.scrollWidth - scroller.clientWidth;
+    prevBtn.disabled = scroller.scrollLeft <= 4;
+    nextBtn.disabled = scroller.scrollLeft >= max - 4;
+  };
+  scroller.addEventListener('scroll', updateArrows, { passive: true });
+  window.addEventListener('resize', updateArrows);
+  updateArrows();
 }
 
 function renderStories() {
@@ -732,6 +760,7 @@ initMap();
 renderSap();
 renderPartnerSchools();
 renderNews();
+initNewsCarousel();
 renderStories();
 renderQuickLinks();
 initMotion();

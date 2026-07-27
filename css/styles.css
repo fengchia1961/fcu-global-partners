@@ -712,10 +712,49 @@ button { font-family: inherit; }
 .fcu-partner-link { font-size: 13px; font-weight: 700; color: var(--brand-strong); }
 
 /* ---------- News ---------- */
-.fcu-news-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+.fcu-section-head-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+.fcu-section-head-row .ed-head { margin-bottom: 0; }
+.fcu-carousel-arrows { display: flex; gap: 8px; flex-shrink: 0; }
+.fcu-carousel-arrow {
+  width: 40px;
+  height: 40px;
+  border-radius: 100%;
+  border: 1px solid var(--border);
+  background: white;
+  color: var(--ink);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .15s, color .15s, border-color .15s, opacity .15s;
+}
+.fcu-carousel-arrow:hover:not(:disabled) { background: var(--brand); color: white; border-color: var(--brand); }
+.fcu-carousel-arrow:disabled { opacity: .35; cursor: default; }
+
+.fcu-news-scroll {
+  display: flex;
   gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+  margin: 0 -32px;
+  padding-left: 32px;
+  padding-right: 32px;
+}
+.fcu-news-scroll::-webkit-scrollbar { display: none; }
+.fcu-news-scroll .fcu-news-card {
+  flex: 0 0 300px;
+  scroll-snap-align: start;
 }
 .fcu-news-card {
   display: block;
@@ -741,6 +780,7 @@ button { font-family: inherit; }
   padding: 16px;
 }
 .fcu-news-photo-text { font-family: monospace; font-size: 11px; color: var(--placeholder-mono); }
+.fcu-news-photo-img { background-size: cover; background-position: center; padding: 0; }
 .fcu-news-body { padding: 18px; }
 .fcu-news-date { font-size: 12px; font-weight: 700; letter-spacing: 1px; color: var(--brand-strong); margin-bottom: 6px; }
 .fcu-news-title { font-weight: 800; font-size: 15px; line-height: 1.4; color: var(--ink-strong); margin-bottom: 8px; }
@@ -854,6 +894,8 @@ a.fcu-story-card:hover {
   .ed-head { grid-template-columns: 1fr !important; gap: 8px !important; }
   .ed-head-index { display: none; }
   .ed-head-title { font-size: 30px !important; }
+  .fcu-news-scroll { margin: 0 -20px !important; padding-left: 20px !important; padding-right: 20px !important; }
+  .fcu-news-scroll .fcu-news-card { flex-basis: 78vw !important; }
   .fcu-exchange-grid { grid-template-columns: 1fr; }
   .fcu-pass-row { grid-template-columns: 22px 1fr !important; }
   .fcu-pass { grid-template-columns: 10px 1fr !important; }
