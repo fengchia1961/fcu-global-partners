@@ -65,8 +65,8 @@ const SAP_TRACKS = [
 ];
 
 const STORY_ITEMS = [
-  { tag: '國際交換・南韓成均館大學', name: '財金系 高昕慈', blurb: '把握前三年打好語言與學分基礎，才能無後顧之憂地在大四整年出國交換。', photo: './assets/story-korea-exchange.jpg' },
-  { tag: '2+2 雙學士・美國普渡大學', name: '電機資訊雙學士 陳證凱', blurb: '同時取得逢甲與普渡大學雙學位，形容這是「不會後悔的選擇」。', photo: './assets/story-purdue-2plus2.jpg' },
+  { tag: '國際交換・南韓成均館大學', name: '財金系 高昕慈', blurb: '把握前三年打好語言與學分基礎，才能無後顧之憂地在大四整年出國交換。', photo: './assets/story-korea-exchange.jpg', url: 'https://www.fcu.edu.tw/share/fina006/' },
+  { tag: '2+2 雙學士・美國普渡大學', name: '電機資訊雙學士 陳證凱', blurb: '同時取得逢甲與普渡大學雙學位，形容這是「不會後悔的選擇」。', photo: './assets/story-purdue-2plus2.jpg', url: 'https://www.youtube.com/watch?v=GQEyrP1irqw' },
   { tag: '學生分享', name: '資訊工程系 林雨杭', blurb: '大學只有一次，用力去做每一件事吧！', photo: './assets/story-iecs014.jpg', url: 'https://www.fcu.edu.tw/share/iecs014/' },
 ];
 
@@ -474,7 +474,10 @@ function initGlobe() {
 
 // ---------- SAP boarding-pass timeline ----------
 
-const sapState = { filter: 'all', selected: null };
+const sapState = {
+  filter: (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(max-width: 900px)').matches) ? 'pro' : 'all',
+  selected: null,
+};
 
 function buildSapChips() {
   const chips = [{ id: 'all', label: '全部路徑', color: 'oklch(40% 0.03 40)' }]
