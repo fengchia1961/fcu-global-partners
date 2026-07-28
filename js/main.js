@@ -645,6 +645,32 @@ function renderPartnerSchools() {
   `).join('');
 }
 
+function initPartnerCarousel() {
+  const scroller = document.getElementById('partnerSchools');
+  const prevBtn = document.getElementById('partnerPrev');
+  const nextBtn = document.getElementById('partnerNext');
+  if (!scroller || !prevBtn || !nextBtn) return;
+
+  const step = () => {
+    const card = scroller.querySelector('.fcu-partner-card');
+    if (!card) return scroller.clientWidth * 0.8;
+    const style = getComputedStyle(scroller);
+    return card.getBoundingClientRect().width + parseFloat(style.gap || '16');
+  };
+
+  prevBtn.addEventListener('click', () => scroller.scrollBy({ left: -step(), behavior: 'smooth' }));
+  nextBtn.addEventListener('click', () => scroller.scrollBy({ left: step(), behavior: 'smooth' }));
+
+  const updateArrows = () => {
+    const max = scroller.scrollWidth - scroller.clientWidth;
+    prevBtn.disabled = scroller.scrollLeft <= 4;
+    nextBtn.disabled = scroller.scrollLeft >= max - 4;
+  };
+  scroller.addEventListener('scroll', updateArrows, { passive: true });
+  window.addEventListener('resize', updateArrows);
+  updateArrows();
+}
+
 // ---------- motion (GSAP) ----------
 // Purely additive: if GSAP/ScrollTrigger failed to load (blocked, offline),
 // every element is already visible via normal CSS, so we simply skip motion.
@@ -759,6 +785,7 @@ initNav();
 initMap();
 renderSap();
 renderPartnerSchools();
+initPartnerCarousel();
 renderNews();
 initNewsCarousel();
 renderStories();
