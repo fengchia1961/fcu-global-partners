@@ -145,6 +145,7 @@ const SITE_NAV_ITEMS = [
   { label: '蘋果WWDC-Swift學生挑戰賽 逢甲六度登榜', url: 'https://focus.fcu.edu.tw/wwdc/' },
   { label: '國科會大專生計畫 逢甲私校第一', url: 'https://focus.fcu.edu.tw/csrc/' },
   { label: '逢甲大學共善樓', url: 'https://focus.fcu.edu.tw/virtuosihall' },
+  { label: '看得見、摸得到的AI', url: 'https://focus.fcu.edu.tw/artificialintelligence/' },
 ];
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
