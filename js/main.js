@@ -176,7 +176,8 @@ function buildContinents() {
       }))
       .filter((country) => country.schools.length > 0);
     const count = countries.reduce((sum, co) => sum + co.schools.length, 0);
-    return { id: key, zh: meta.zh, en: meta.en, color: meta.color, lon: meta.lon, lat: meta.lat, count, countryCount: countries.length, countries };
+    const countryUnit = key === 'china' ? '國家／地區' : '國家';
+    return { id: key, zh: meta.zh, en: meta.en, color: meta.color, lon: meta.lon, lat: meta.lat, count, countryCount: countries.length, countryUnit, countries };
   }).filter((c) => c.count > 0);
 }
 
@@ -253,7 +254,7 @@ function openPanel(key) {
   if (!c) return;
   document.getElementById('panelTitle').textContent = c.zh;
   document.getElementById('panelTitle').style.color = c.color;
-  document.getElementById('panelMeta').textContent = `${c.count} 所學校・${c.countryCount} 個國家／地區`;
+  document.getElementById('panelMeta').textContent = `${c.count} 所學校・${c.countryCount} 個${c.countryUnit}`;
   document.getElementById('panelCountries').innerHTML = c.countries.map((country) => `
     <div class="fcu-panel-country">
       <div class="fcu-panel-country-name">${esc(country.name)}</div>
