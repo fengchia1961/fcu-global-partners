@@ -254,7 +254,9 @@ function openPanel(key) {
   if (!c) return;
   document.getElementById('panelTitle').textContent = c.zh;
   document.getElementById('panelTitle').style.color = c.color;
-  document.getElementById('panelMeta').textContent = `${c.count} 所學校・${c.countryCount} 個${c.countryUnit}`;
+  document.getElementById('panelMeta').textContent = c.id === 'china'
+    ? `${c.count} 所學校`
+    : `${c.count} 所學校・${c.countryCount} 個${c.countryUnit}`;
   document.getElementById('panelCountries').innerHTML = c.countries.map((country) => `
     <div class="fcu-panel-country">
       <div class="fcu-panel-country-name">${esc(country.name)}</div>
